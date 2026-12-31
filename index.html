@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gebetszeiten heute – Ezan Vakitleri für deine Stadt</title>
+    <meta name="description" content="Gebetszeiten für heute und den ganzen Monat: Fajr, Dhuhr, Asr, Maghrib und Isha für Städte in Deutschland, Österreich, der Schweiz und der Türkei.">
+    <meta name="theme-color" content="#12356b">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8301137675387405" crossorigin="anonymous"></script>
+</head>
+<body>
+    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+    <header class="site-header">
+        <div class="wrap header-row">
+            <a class="brand" href="index.html">Ezan Vakitleri</a>
+            <nav aria-label="Hauptmenü">
+                <a href="#gebete">Die Gebete</a>
+                <a href="#fragen">Fragen</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="inhalt">
+        <section class="hero">
+            <div class="wrap">
+                <h1>Gebetszeiten für deine Stadt</h1>
+
+                <form id="searchForm" class="search">
+                    <div class="field field-city">
+                        <label for="cityName">Stadt</label>
+                        <input type="text" id="cityName" placeholder="z. B. Berlin" maxlength="100" autocomplete="address-level2" required>
+                    </div>
+                    <div class="field">
+                        <label for="country">Land</label>
+                        <select id="country">
+                            <option value="Germany">Deutschland</option>
+                            <option value="Austria">Österreich</option>
+                            <option value="Switzerland">Schweiz</option>
+                            <option value="Turkey">Türkei</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="method">Berechnung</label>
+                        <select id="method">
+                            <option value="13">Diyanet</option>
+                            <option value="3">Muslim World League</option>
+                            <option value="2">ISNA</option>
+                        </select>
+                    </div>
+                    <button type="submit" id="fetchTimes">Zeiten anzeigen</button>
+                </form>
+
+                <div class="quick" aria-label="Häufig gesuchte Städte" role="group">
+                    <button type="button" data-city="Berlin">Berlin</button>
+                    <button type="button" data-city="Hamburg">Hamburg</button>
+                    <button type="button" data-city="München">München</button>
+                    <button type="button" data-city="Köln">Köln</button>
+                    <button type="button" data-city="Frankfurt am Main">Frankfurt</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="wrap">
+            <p id="status" class="status" role="status">Gib eine Stadt ein oder wähle eine aus, um die heutigen Zeiten zu sehen.</p>
+            <noscript><p class="status">Für die Anzeige der Gebetszeiten muss JavaScript aktiviert sein.</p></noscript>
+
+            <section id="result" class="result" aria-labelledby="resultCity" hidden>
+                <div class="result-head">
+                    <div>
+                        <h2 id="resultCity"></h2>
+                        <p id="resultDate" class="muted"></p>
+                    </div>
+                    <p class="next"><span id="nextLabel"></span> <strong id="nextCountdown"></strong></p>
+                </div>
+
+                <!-- Tagesleiste: zeigt, wo der Tag gerade steht -->
+                <div class="day-bar" aria-hidden="true">
+                    <div id="dayMarks"></div>
+                    <span id="dayNow" class="day-now"></span>
+                </div>
+
+                <ol id="timesList" class="times"></ol>
+
+                <details class="month">
+                    <summary id="monthTitle">Monatsübersicht</summary>
+                    <div class="table-scroll">
+                        <table>
+                            <thead id="monthHead"></thead>
+                            <tbody id="monthBody"></tbody>
+                        </table>
+                    </div>
+                </details>
+            </section>
+
+            <!-- Werbefläche 1 -->
+            <aside class="ad" aria-label="Anzeigen">
+                <p class="ad-label">Anzeigen</p>
+                <ins class="adsbygoogle"
+                     data-ad-client="ca-pub-8301137675387405"
+                     data-ad-slot="6045159477"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+            </aside>
+
+            <section id="gebete" class="content">
+                <h2>Die fünf Gebete und ihre Zeiten</h2>
+                <p>Die Gebetszeiten richten sich nach dem Stand der Sonne. Deshalb verschieben sie sich jeden Tag um einige Minuten und unterscheiden sich von Stadt zu Stadt.</p>
+                <dl class="prayers">
+                    <div>
+                        <dt>Fajr <span lang="tr">İmsak / Sabah</span></dt>
+                        <dd>Das Morgengebet beginnt mit der Morgendämmerung und endet mit dem Sonnenaufgang. Im Ramadan beginnt mit dieser Zeit auch das Fasten.</dd>
+                    </div>
+                    <div>
+                        <dt>Dhuhr <span lang="tr">Öğle</span></dt>
+                        <dd>Das Mittagsgebet beginnt, kurz nachdem die Sonne ihren höchsten Stand überschritten hat.</dd>
+                    </div>
+                    <div>
+                        <dt>Asr <span lang="tr">İkindi</span></dt>
+                        <dd>Das Nachmittagsgebet richtet sich nach der Schattenlänge. Die Rechtsschulen setzen den Beginn unterschiedlich an, hier gilt die frühere Zeit.</dd>
+                    </div>
+                    <div>
+                        <dt>Maghrib <span lang="tr">Akşam</span></dt>
+                        <dd>Das Abendgebet beginnt mit dem Sonnenuntergang. Im Ramadan wird zu dieser Zeit das Fasten gebrochen.</dd>
+                    </div>
+                    <div>
+                        <dt>Isha <span lang="tr">Yatsı</span></dt>
+                        <dd>Das Nachtgebet beginnt, wenn die Abenddämmerung vorüber ist.</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <section id="fragen" class="content">
+                <h2>Häufige Fragen</h2>
+                <details>
+                    <summary>Warum weichen die Zeiten von anderen Kalendern ab?</summary>
+                    <p>Für Fajr und Isha muss festgelegt werden, wie tief die Sonne unter dem Horizont steht. Diyanet und die Muslim World League rechnen für Fajr mit 18 Grad und für Isha mit 17 Grad, ISNA jeweils mit 15 Grad. Dazu kommen Rundungen und Sicherheitsabstände. Einige Minuten Unterschied sind daher normal.</p>
+                </details>
+                <details>
+                    <summary>Welche Berechnung soll ich wählen?</summary>
+                    <p>Am besten die, nach der sich deine Moschee richtet. Viele türkischsprachige Gemeinden nutzen die Zeiten von Diyanet, deshalb ist diese Methode voreingestellt.</p>
+                </details>
+                <details>
+                    <summary>Was gilt im Sommer, wenn es kaum dunkel wird?</summary>
+                    <p>In Nordeuropa endet die Dämmerung im Sommer sehr spät oder gar nicht. Für Fajr und Isha gibt es dann verschiedene Näherungsregeln, und die Kalender unterscheiden sich stärker. Richte dich in dieser Zeit nach deiner Gemeinde.</p>
+                </details>
+                <details>
+                    <summary>Woher kommen die Daten?</summary>
+                    <p>Die Zeiten werden bei jeder Suche von der Schnittstelle <a href="https://aladhan.com" rel="noopener">AlAdhan</a> abgerufen. Das islamische Datum ist berechnet und kann um einen Tag vom beobachteten Datum abweichen.</p>
+                </details>
+            </section>
+
+            <!-- Werbefläche 2 -->
+            <aside class="ad" aria-label="Anzeigen">
+                <p class="ad-label">Anzeigen</p>
+                <ins class="adsbygoogle"
+                     data-ad-client="ca-pub-8301137675387405"
+                     data-ad-slot="6045159477"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <p>Alle Angaben ohne Gewähr. Maßgeblich ist der Kalender deiner Moschee.</p>
+            <p>© <span id="year">2026</span> Ezan Vakitleri · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+        </div>
+    </footer>
+</body>
+</html>
